@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+.dev.vars*
+.DS_Store
+test-results/
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.zip
+*.AppImage
+*.deb
+*.rpm
