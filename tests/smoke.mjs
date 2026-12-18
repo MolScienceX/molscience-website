@@ -37,13 +37,21 @@ try {
         if (url.origin === base) assert.ok(routes.includes(url.pathname));
         else external.add(href);
       }
+      assert.equal(await page.locator('header').count(), 0);
+      if (path === '/') {
+        assert.match(await page.innerText('main'), /官网正在开发中/);
+        assert.deepEqual(await page.locator('main a').evaluateAll(links => links.map(a => a.pathname)), routes.slice(1));
+      }
+      if (path === '/moldata/') {
+        assert.equal(await page.locator('main a').getAttribute('href'), 'https://db.molscience.org/');
+      }
       if (path === '/moldesign/') {
+        assert.match(await page.innerText('main'), /其他系统版本正在开发中/);
         for (const [i,file] of releases.moldesign.downloads.entries()) {
           const action = page.locator('.download .button').nth(i);
           const url = downloadURL(file);
-          assert.equal(await action.getAttribute('href'), url ?? null);
-          assert.equal(await action.isDisabled(), !url);
-          if (!url) assert.match(await action.innerText(), /即将开放/);
+          assert.ok(url);
+          assert.equal(await action.getAttribute('href'), url);
         }
       }
     }

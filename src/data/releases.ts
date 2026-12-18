@@ -28,7 +28,9 @@ export const releases: Record<'moldesign', Release> = {
   moldesign: {
     version: '1.12.3',
     channel: 'Beta',
-    downloads: [{ platform: 'Windows' }],
-    upcoming: '其他平台版本正在开发中',
+    downloads: [{
+      platform: 'Windows x64',
+      url: 'https://cdn.molscience.org/moldesign/releases/1.12.3/MolDesign-1.12.3-x64.exe',
+    }],
   },
 };

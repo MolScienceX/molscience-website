@@ -3,23 +3,16 @@ import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import Molecule from '../components/Molecule.astro';
 import { site } from '../data/site';
-import { products } from '../data/products';
 ---
-<Site title={site.name + ' · ' + site.headline} description={site.headline + '。探索 MolData 分子数据基础设施与 MolDesign 分子绘图软件。'}>
-  <div class="hero home">
-    <div>
-      <h1>{site.name}</h1>
-      <p class="headline">{site.headline}</p>
-      <p class="english" lang="en">{site.english}</p>
-    </div>
+<Site title={site.name + ' · ' + site.headline} description={site.headline + '。MolScience 关注分子数据管理与化学软件开发。'}>
+  <div class="home">
     <Molecule />
+    <h1>{site.name}</h1>
+    <p class="headline">{site.headline}</p>
+    <nav aria-label="产品">
+      <a href="/moldata/">MolData <Arrow /></a>
+      <a href="/moldesign/">MolDesign <Arrow /></a>
+    </nav>
+    <p class="note">官网正在开发中</p>
   </div>
-  <nav class="products" aria-label="产品">
-    {Object.values(products).map(p => (
-      <a href={p.path}>
-        <div><h2>{p.name}</h2><p>{p.description}</p></div>
-        <Arrow />
-      </a>
-    ))}
-  </nav>
 </Site>

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import { products } from '../data/products';
 import Arrow from '../components/Arrow.astro';
 interface Props { title: string; description: string; missing?: boolean }
 const { title, description, missing } = Astro.props;
@@ -24,17 +23,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="zh_CN" />
   </head>
   <body>
-    <header>
-      <a class="brand" href="/">{site.name}</a>
-      <nav aria-label="主导航">
-        {Object.values(products).map(p => <a class="product-nav" href={p.path} aria-current={Astro.url.pathname === p.path ? 'page' : undefined}>{p.name}</a>)}
-        <a href={site.docs}>文档<Arrow external /></a>
-        <a href={site.github}>GitHub<Arrow external /></a>
-      </nav>
-    </header>
     <main><slot /></main>
     <footer>
-      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href="/" aria-label="MolScience 首页">© {new Date().getFullYear()} {site.name}</a>
       <a href={site.chapter}>中国人民大学 ChemAI<Arrow external /></a>
     </footer>
   </body>

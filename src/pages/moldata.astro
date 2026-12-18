@@ -2,19 +2,14 @@
 import Site from '../layouts/Site.astro';
 import Molecule from '../components/Molecule.astro';
 import Arrow from '../components/Arrow.astro';
-import { products } from '../data/products';
-const p = products.moldata;
+import { site } from '../data/site';
 ---
-<Site title={p.name + ' · MolScience'} description={p.summary}>
+<Site title="MolData · MolScience" description="面向化学研究的分子数据库，支持分子数据的存储、管理与检索。">
   <div class="hero">
     <div>
-      <h1>{p.name}</h1>
-      <p class="headline">{p.description}</p>
-      <p class="summary">{p.summary}</p>
-      <div class="actions">
-        <a class="button" href={p.links.database}>进入分子数据库<Arrow external /></a>
-        <a href={p.links.docs}>查看文档<Arrow external /></a>
-      </div>
+      <h1>MolData</h1>
+      <p class="headline">面向化学研究的分子数据库</p>
+      <a class="button" href={site.database}>进入数据库 <Arrow external /></a>
     </div>
     <figure>
       <Molecule />
