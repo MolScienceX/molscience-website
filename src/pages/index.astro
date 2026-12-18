@@ -1,12 +1,10 @@
 ---
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
-import Molecule from '../components/Molecule.astro';
 import { site } from '../data/site';
 ---
 <Site title={site.name + ' · ' + site.headline} description={site.headline + '。MolScience 关注分子数据管理与化学软件开发。'}>
   <div class="home">
-    <Molecule />
     <h1>{site.name}</h1>
     <p class="headline">{site.headline}</p>
     <nav aria-label="产品">

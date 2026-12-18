@@ -2,13 +2,14 @@
 import Site from '../layouts/Site.astro';
 import { releases, downloadURL } from '../data/releases';
 const release = releases.moldesign;
-const description = 'MolDesign 是一款二维分子绘图软件，用于绘制化学结构式，标示原子之间的连接关系与键级。';
+const description = 'MolScience 开发的分子绘图软件';
 ---
 <Site title={'MolDesign ' + release.version + ' · MolScience'} description={description}>
   <div class="hero">
     <div>
+      <p class="beta">公测开放中</p>
       <h1>MolDesign</h1>
-      <p class="headline">二维分子绘图软件</p>
+      <p class="headline">{description}</p>
       <div class="download">
         {release.downloads.map(file => (
           <a class="button" href={downloadURL(file)}>

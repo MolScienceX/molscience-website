@@ -18,7 +18,7 @@ try {
     const response = await fetch(base + path.slice(0,-1));
     assert.equal(response.url, base + path);
   }
-  for (const path of ['/robots.txt','/favicon.svg','/sitemap-index.xml']) {
+  for (const path of ['/robots.txt','/icon_molscience.png','/sitemap-index.xml']) {
     assert.equal((await fetch(base + path)).status, 200);
   }
   const external = new Set();
@@ -37,8 +37,16 @@ try {
         if (url.origin === base) assert.ok(routes.includes(url.pathname));
         else external.add(href);
       }
-      assert.equal(await page.locator('header').count(), 0);
+      assert.equal(await page.locator('header, footer').count(), 0);
+      assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'), '/icon_molscience.png');
+      const brand = page.locator('.brand');
+      assert.equal(await brand.innerText(), 'MolScience');
+      assert.equal(await brand.getAttribute('href'), '/');
+      assert.ok(await brand.locator('img').evaluate(img => img.naturalWidth > 0 && img.src.endsWith('/icon_molscience.png')));
+      const box = await brand.boundingBox();
+      assert.ok(box && box.x < width / 4 && box.y < 32);
       if (path === '/') {
+        assert.equal(await page.innerText('.headline'), '为化学的未来而构建');
         assert.match(await page.innerText('main'), /官网正在开发中/);
         assert.deepEqual(await page.locator('main a').evaluateAll(links => links.map(a => a.pathname)), routes.slice(1));
       }
@@ -46,6 +54,8 @@ try {
         assert.equal(await page.locator('main a').getAttribute('href'), 'https://db.molscience.org/');
       }
       if (path === '/moldesign/') {
+        assert.equal(await page.innerText('.headline'), 'MolScience 开发的分子绘图软件');
+        assert.match(await page.innerText('main'), /公测开放中/);
         assert.match(await page.innerText('main'), /其他系统版本正在开发中/);
         for (const [i,file] of releases.moldesign.downloads.entries()) {
           const action = page.locator('.download .button').nth(i);

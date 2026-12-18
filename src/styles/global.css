@@ -5,13 +5,13 @@
   --line: #e1e4e8;
   --accent: #345e8b;
   --gutter: clamp(22px, 7vw, 120px);
-  font: 16px/1.6 "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
   background: white;
 }
 * { box-sizing: border-box }
 body {
-  max-width: 1180px;
+  max-width: 1080px;
   width: calc(100% - 2 * var(--gutter));
   min-height: 100vh;
   min-height: 100svh;
@@ -23,16 +23,15 @@ h1,h2,p,figure { margin: 0 }
 a { display: inline-flex; align-items: center; gap: .28em; text-decoration: none; color: inherit }
 a:hover { color: var(--accent) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  min-height: 80px;
-  font-size: 13px;
+.brand {
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin-block: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.025em;
 }
-footer a { min-height: 44px }
 .external { width: 1em; height: 1em; transform: rotate(-45deg) }
 main { flex: 1; display: flex; flex-direction: column }
 .hero {
@@ -44,19 +43,20 @@ main { flex: 1; display: flex; flex-direction: column }
   padding-block: clamp(44px, 7vh, 104px);
 }
 .home { margin: auto; text-align: center; padding-block: 40px }
-.home .model { height: clamp(100px, 19svh, 170px); margin-bottom: 20px }
+.beta { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; color: var(--muted) }
+.beta::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #258263 }
 .home nav { display: flex; justify-content: center; gap: clamp(24px, 4vw, 56px); margin: 32px 0 24px }
-.home nav a { gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); font-weight: 500 }
+.home nav a { gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500 }
 .home nav a:hover { border-color: currentColor }
 .grid { mask-image: radial-gradient(ellipse, black 42%, transparent 73%) }
 .model,.structure { display: block; width: 100%; margin: auto }
 .model { max-height: 46vh }
-h1 { font-size: clamp(54px, 7.6vw, 104px); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; margin-left: -.045em }
-.headline { font-size: clamp(20px, 2.1vw, 30px); font-weight: 500; margin-top: 22px; line-height: 1.45 }
-.note,figcaption { color: var(--muted); font-size: 14px; margin-top: 18px }
+h1 { font-size: clamp(36px, 4.2vw, 56px); font-weight: 500; letter-spacing: -.025em; line-height: 1.2 }
+.headline { font-size: clamp(16px, 1.45vw, 19px); font-weight: 400; margin-top: 14px; color: #444b54 }
+.note,figcaption { color: var(--muted); font-size: 13px; margin-top: 16px }
 figcaption { text-align: center }
 .button {
-  margin-top: 36px;
+  margin-top: 30px;
   background: var(--ink);
   border: none;
   color: white;
@@ -65,20 +65,20 @@ figcaption { text-align: center }
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 52px;
-  padding: 12px 23px;
-  font: inherit;
+  min-height: 46px;
+  padding: 10px 20px;
+  font-size: 14px;
   font-weight: 500;
 }
 .button:hover { color: white; background: var(--accent) }
 .missing { margin: auto; text-align: center; padding-block: 60px }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 100%; align-content: center; gap: 32px; padding-block: 48px; text-align: center }
-  h1 { font-size: clamp(46px, 15.5vw, 86px) }
-  .headline { font-size: clamp(18px, 5.3vw, 24px); margin-top: 16px }
+  .hero { grid-template-columns: 100%; align-content: center; gap: 24px; padding-block: 28px; text-align: center }
+  .brand { margin-block: 10px; font-size: 18px; gap: 8px }
+  .brand img { width: 26px; height: 26px }
   .note,figcaption { font-size: 12px }
   .model,.structure { width: min(90%, 345px); max-height: 28svh }
+  .beta { justify-content: center; margin-bottom: 10px }
   .hero > :last-child { grid-row: 1 }
   .button { margin-top: 26px }
-  footer { min-height: 68px; font-size: 12px; flex-wrap: wrap }
 }

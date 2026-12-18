@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import Arrow from '../components/Arrow.astro';
 interface Props { title: string; description: string; missing?: boolean }
 const { title, description, missing } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -13,7 +12,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href={site.logo} />
     {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -23,10 +22,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="zh_CN" />
   </head>
   <body>
+    <a class="brand" href="/" aria-label="MolScience 首页">
+      <img src={site.logo} width="30" height="30" alt="" />
+      {site.name}
+    </a>
     <main><slot /></main>
-    <footer>
-      <a href="/" aria-label="MolScience 首页">© {new Date().getFullYear()} {site.name}</a>
-      <a href={site.chapter}>中国人民大学 ChemAI<Arrow external /></a>
-    </footer>
   </body>
 </html>
