@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+import Molecule from '../components/Molecule.astro';
+import Arrow from '../components/Arrow.astro';
+import { products } from '../data/products';
+const p = products.moldata;
+---
+<Site title={p.name + ' · MolScience'} description={p.summary}>
+  <div class="hero">
+    <div>
+      <h1>{p.name}</h1>
+      <p class="headline">{p.description}</p>
+      <p class="summary">{p.summary}</p>
+      <div class="actions">
+        <a class="button" href={p.links.database}>进入分子数据库<Arrow external /></a>
+        <a href={p.links.docs}>查看文档<Arrow external /></a>
+      </div>
+    </div>
+    <figure>
+      <Molecule />
+      <figcaption>苯　C₆H₆　·　SMILES　<code>c1ccccc1</code></figcaption>
+    </figure>
+  </div>
+</Site>

@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { products } from '../data/products';
+import Arrow from '../components/Arrow.astro';
+interface Props { title: string; description: string; missing?: boolean }
+const { title, description, missing } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="主导航">
+        {Object.values(products).map(p => <a class="product-nav" href={p.path} aria-current={Astro.url.pathname === p.path ? 'page' : undefined}>{p.name}</a>)}
+        <a href={site.docs}>文档<Arrow external /></a>
+        <a href={site.github}>GitHub<Arrow external /></a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href={site.chapter}>中国人民大学 ChemAI<Arrow external /></a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+// Orthographic projection of planar benzene. Draw back-to-front.
+function point(i: number, radius: number) {
+  const angle = (i * 60 + 12) * Math.PI / 180;
+  const x = Math.cos(angle) * radius;
+  const z = Math.sin(angle) * radius;
+  const t = -0.52;
+  return {
+    x: 250 + x * Math.cos(t) - z * .63 * Math.sin(t),
+    y: 205 + x * Math.sin(t) + z * .63 * Math.cos(t),
+    z,
+  };
+}
+const ring = Array.from({length: 6}, (_, i) => i);
+const atoms = ring.flatMap(i => [
+  { ...point(i, 119), r: 40, fill: 'carbon' },
+  { ...point(i, 211), r: 24, fill: 'hydrogen' },
+]).sort((a,b) => a.z - b.z);
+const bonds = ring.flatMap(i => [
+  [point(i, 119), point(i, 211)],
+  ...((i % 2) ? [119] : [108,130]).map(r => [point(i,r),point(i+1,r)]),
+]);
+---
+<svg class="model" viewBox="0 0 500 410" aria-hidden="true">
+  <defs>
+    <radialGradient id="carbon" cx=".32" cy=".22" r=".84">
+      <stop stop-color="#acb8c6"/><stop offset=".22" stop-color="#627080"/><stop offset=".6" stop-color="#26313e"/><stop offset=".88" stop-color="#101821"/><stop offset="1" stop-color="#45515e"/>
+    </radialGradient>
+    <radialGradient id="hydrogen" cx=".32" cy=".22" r=".84">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#f0f3f7"/><stop offset=".85" stop-color="#b7c2cf"/><stop offset="1" stop-color="#d7dde6"/>
+    </radialGradient>
+    <linearGradient id="bond" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#95a2ae"/><stop offset=".3" stop-color="#eef1f6"/><stop offset=".83" stop-color="#8896a6"/><stop offset="1" stop-color="#63707e"/>
+    </linearGradient>
+  </defs>
+  {bonds.map(([a,b]) => {
+    const dx = b.x-a.x, dy = b.y-a.y;
+    return <rect transform={`translate(${a.x} ${a.y}) rotate(${Math.atan2(dy,dx)*180/Math.PI})`} width={Math.hypot(dx,dy)} y="-6" height="12" fill="url(#bond)"/>;
+  })}
+  {atoms.map(a => <circle cx={a.x} cy={a.y} r={a.r} fill={`url(#${a.fill})`}/>)}
+</svg>

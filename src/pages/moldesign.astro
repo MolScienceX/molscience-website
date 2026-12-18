@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import { products } from '../data/products';
+import { releases, downloadURL } from '../data/releases';
+const p = products.moldesign;
+const release = releases.moldesign;
+---
+<Site title={p.name + ' ' + release.version + ' · MolScience'} description={p.description + '。' + p.summary}>
+  <div class="hero">
+    <div>
+      <div class="version"><span>{release.channel} · {p.status}</span>v{release.version}
+        {release.date && <time datetime={release.date}>{release.date}</time>}
+      </div>
+      <h1>{p.name}</h1>
+      <p class="headline">{p.description}</p>
+      <p class="summary">{p.summary}</p>
+      {release.downloads.map(file => {
+        const href = downloadURL(file);
+        return <div class="download">
+          {href ? <a class="button" href={href}>下载 {file.platform} 版</a> :
+            <button class="button" disabled>下载 {file.platform} 版 <span>即将开放</span></button>}
+          {href && file.size && <p>{file.size}</p>}
+          {href && file.sha256 && <p>SHA-256　<code>{file.sha256}</code></p>}
+        </div>;
+      })}
+      {release.upcoming && <p class="note">{release.upcoming}</p>}
+      {release.changes?.length ? <details><summary>更新日志</summary><ul>{release.changes.map(c => <li>{c}</li>)}</ul></details> : null}
+    </div>
+    <svg class="structure" viewBox="0 0 460 320" role="img" aria-label="对乙酰氨基酚的二维结构式，苯环处于选中状态">
+      <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#dde3eb"/></pattern></defs>
+      <rect width="460" height="320" fill="url(#grid)"/>
+      <g stroke="#557faa" fill="white" stroke-width="1.4">
+        <rect x="76" y="64" width="170" height="192" fill="#edf5ff" fill-opacity=".62" stroke-dasharray="5 4"/>
+        {[76,246].map(x => [64,256].map(y => <rect x={x-4} y={y-4} width="8" height="8"/>))}
+      </g>
+      <g stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round">
+        <path d="M161 86l64 37v74l-64 37-64-37v-74z M161 98l54 31m0 62-54 31m-54-31v-62" stroke="#35669a"/>
+        <path d="M97 197l-50 29M225 123l50-29M303 94l50 29 64-37M348 120v62m10-62v62"/>
+      </g>
+      <g font-size="26" text-anchor="middle" fill="currentColor">
+        <text x="26" y="243">HO</text><text x="289" y="95">N</text><text x="289" y="71">H</text><text x="353" y="206">O</text>
+      </g>
+    </svg>
+  </div>
+</Site>
