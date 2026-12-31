@@ -2,7 +2,6 @@ import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { releases, downloadURL } from '../src/data/releases.ts';
 
 const base = 'http://127.0.0.1:8787';
 const worker = spawn(process.execPath, ['node_modules/wrangler/bin/wrangler.js', 'dev', '--local', '--port', '8787', '--ip', '127.0.0.1'], {stdio:'inherit'});
@@ -56,13 +55,7 @@ try {
       if (path === '/moldesign/') {
         assert.equal(await page.innerText('.headline'), 'MolScience 开发的分子绘图软件');
         assert.match(await page.innerText('main'), /公测开放中/);
-        assert.match(await page.innerText('main'), /其他系统版本正在开发中/);
-        for (const [i,file] of releases.moldesign.downloads.entries()) {
-          const action = page.locator('.download .button').nth(i);
-          const url = downloadURL(file);
-          assert.ok(url);
-          assert.equal(await action.getAttribute('href'), url);
-        }
+        assert.equal(await page.locator('main a').getAttribute('href'), 'https://des.molscience.org/');
       }
     }
     await page.close();
